@@ -91,9 +91,8 @@ common common
     if flag(strict)
         ghc-options: -Werror
 
-    ghc-options:
-        -O2 -fexpose-all-unfoldings -fspecialise -fspecialise-aggressively
-        -flate-specialise -fcross-module-specialise
+    if impl(ghc >= 9.12)
+        ghc-options: -fexpose-overloaded-unfoldings
 
     ghc-options:
         -Wall -fno-show-valid-hole-fits -Wno-type-defaults
